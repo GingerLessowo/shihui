@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把存过的资料，重新找回来。粘贴或导入文字，用记得的片段搜索原文。">
+  <meta name="theme-color" content="#243de5"><title>拾回 · 找回你的资料</title>
+  <link rel="stylesheet" href="style.css"><script defer src="search.js"></script><script defer src="library.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="拾回首页"><span class="brand-icon">拾</span><strong>拾回<span>把资料变回有用的资料</span></strong></a>
+    <button class="primary add-button" id="add-button"><span aria-hidden="true">＋</span> 添加资料</button>
+    <nav aria-label="资料筛选">
+      <p class="nav-label">我的资料库</p>
+      <button class="nav-item active" data-filter="all"><span>▤　全部资料</span><span class="count" id="all-count">0</span></button>
+      <button class="nav-item" data-filter="personal"><span>▱　我添加的</span><span class="count" id="personal-count">0</span></button>
+      <button class="nav-item" data-filter="demo"><span>◇　示例资料</span><span class="count" id="demo-count">0</span></button>
+    </nav>
+    <div class="sidebar-bottom"><button class="quiet" id="export-button">备份我的资料</button><div class="local-note"><span aria-hidden="true">▣</span><div>资料留在这个浏览器<p>换设备前，记得下载备份。</p></div></div></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>我的工作空间 <span class="separator">/</span> 资料找回</span><button class="text-button mobile-backup" id="mobile-export-button">备份资料</button><span class="badge">可用演示版</span></header>
+    <section class="intro"><div class="eyebrow">少一点翻找，多一点灵感</div><h1>存过的好资料，<br>现在就能<span>找回来。</span></h1><p>不用记住标题。输入还记得的内容，从正文里找到它。</p></section>
+    <section class="search-area" aria-label="搜索资料">
+      <form id="search-form" class="search-box" role="search"><span class="search-icon" aria-hidden="true"></span><label class="sr-only" for="query">输入记得的资料内容</label><input id="query" type="search" placeholder="比如：会员积分到期前怎么提醒" autocomplete="off" maxlength="300"><button type="submit" class="primary">找资料</button></form>
+      <div class="suggestions"><span>先试试看</span><button data-query="积分到期提醒">积分到期提醒</button><button data-query="访谈怎么问">访谈怎么问</button><button data-query="周报怎么写">周报怎么写</button></div>
+      <p class="search-hint">在标题和正文中匹配关键词及部分常见近义词。图片、扫描件暂不支持。</p>
+    </section>
+    <section class="library" aria-labelledby="results-title"><div class="section-heading"><div><h2 id="results-title">全部资料</h2><span id="result-summary" role="status" aria-live="polite">从示例开始，也可以添加你自己的资料。</span></div><button class="text-button" id="import-button">导入文件</button></div>
+      <div class="library-tools"><label class="select-field" for="source-filter">来源<select id="source-filter"><option value="">全部来源</option></select></label><label class="select-field" for="sort-order">排序<select id="sort-order"><option value="relevance">默认顺序</option><option value="newest">最近保存</option><option value="oldest">最早保存</option></select></label><button class="quiet" id="reset-filters" hidden>清除筛选</button></div>
+      <div id="results" class="card-grid"></div></section>
+    <footer>你的收藏，不该只停留在收藏。<span>无需登录 · 本地搜索 · 可导出备份</span></footer>
+  </main>
+  <input id="file-input" type="file" accept=".txt,.md,.markdown,.html,.htm,.json" multiple hidden>
+  <dialog id="editor"><form id="document-form"><div class="dialog-heading"><div><p class="eyebrow">给未来的自己留一份资料</p><h2 id="editor-title">添加资料</h2></div><button class="icon-button" type="button" data-close="editor" aria-label="关闭">×</button></div><label for="doc-title">资料标题</label><input id="doc-title" required maxlength="160" placeholder="给它起个容易认出的名字"><label for="doc-source">原文链接 <span class="optional">选填，不会自动抓取网页</span></label><input id="doc-source" type="url" maxlength="2000" placeholder="https://…"><label for="doc-content">正文内容</label><textarea id="doc-content" required rows="10" maxlength="200000" placeholder="把文章、笔记或工作资料粘贴到这里。之后就可以从正文里搜索。"></textarea><p class="field-note">保存内容仅留在当前浏览器。也可以导入 TXT、Markdown、HTML 或拾回备份。</p><div class="dialog-actions"><button type="button" class="secondary" data-close="editor">取消</button><button type="submit" class="primary">保存资料</button></div></form></dialog>
+  <dialog id="reader"><div class="dialog-heading"><span class="reader-label">资料原文</span><button class="icon-button" data-close="reader" aria-label="关闭原文">×</button></div><h2 id="reader-title"></h2><div id="reader-meta"></div><div id="reader-match" class="reader-match" hidden></div><div id="reader-content"></div><div class="reader-actions"><button class="secondary" id="edit-button">编辑资料</button><button class="secondary" id="download-button">下载原文</button><a class="primary link-button" id="source-link" target="_blank" rel="noopener noreferrer" hidden>打开来源网页</a><button class="danger" id="delete-button">删除资料</button></div></dialog>
+  <dialog id="delete-confirm"><h2>删除这份资料？</h2><p>删除后，你仍可从之前下载的备份中恢复。</p><div class="dialog-actions"><button class="secondary" data-close="delete-confirm">保留资料</button><button class="primary" id="confirm-delete">确认删除</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

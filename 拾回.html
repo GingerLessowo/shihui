@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把存过的资料，重新找回来。粘贴或导入文字，用记得的片段搜索原文。">
+  <meta name="theme-color" content="#243de5"><title>拾回 · 找回你的资料</title>
+  <style>*{box-sizing:border-box} :root{font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#202538;background:#f7f8fc;font-size:16px;--blue:#334be8;--muted:#737b8e;--line:#e8ebf2} body{margin:0}button,input,textarea{font:inherit}button,a,input,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid #9caafa;outline-offset:4px}button{border:0}a{color:inherit;text-decoration:none}button{transition:background .15s,transform .15s}button:active{transform:translateY(1px)}button:disabled{opacity:.5;cursor:wait}.sidebar{position:fixed;inset:0 auto 0 0;width:258px;background:white;border-right:1px solid var(--line);padding:35px 24px;display:flex;flex-direction:column;z-index:2}.brand{display:flex;align-items:center;gap:11px}.brand-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--blue);color:#fff;font-size:23px;box-shadow:0 5px 12px #334be822}.brand strong{font-size:23px;letter-spacing:2px}.brand strong span{display:block;font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0;margin-top:3px}.primary{background:var(--blue);color:#fff;border-radius:9px;padding:12px 22px;font-weight:600}.primary:hover{background:#2238c9}.add-button{margin:42px 0 32px;width:100%;font-size:15px}.add-button span{font-size:20px;margin-right:6px;font-weight:400}.nav-label{color:#9298a6;font-size:13px;letter-spacing:.07em;margin:0 12px 14px}.nav-item{width:100%;background:transparent;display:flex;align-items:center;justify-content:space-between;color:#626a7d;padding:13px 12px;border-radius:9px;text-align:left;font-size:14px;margin:5px 0}.nav-item:hover{background:#f5f6fb}.nav-item.active{background:#eef0ff;color:var(--blue);font-weight:600}.count{font-size:12px;background:#ebedf4;border-radius:5px;padding:2px 6px}.active .count{background:#dfe4ff}.sidebar-bottom{margin-top:auto}.quiet{background:transparent;color:#737b8e;padding:12px 0;font-size:14px}.quiet:hover{color:var(--blue)}.local-note{display:flex;gap:10px;border-top:1px solid var(--line);padding-top:22px;margin-top:14px;font-size:13px;color:#5f687c}.local-note>span{color:#739383}.local-note p{font-size:12px;margin:7px 0 0;color:#969dab}main{margin-left:258px;min-height:100vh;padding:0 6.5%;max-width:1700px}.topbar{height:86px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;color:#7b8395;font-size:13px}.separator{padding:0 13px;color:#bfc4d0}.badge{border:1px solid #dfe4f2;background:white;color:#77819a;border-radius:20px;padding:5px 11px;font-size:12px}.intro{padding-top:62px}.eyebrow{font-size:12px;letter-spacing:.1em;color:#7580a0;margin:0 0 16px}.intro h1{font-size:clamp(32px,3.2vw,48px);line-height:1.45;letter-spacing:-1.5px;font-weight:650;margin:0}.intro h1 span{color:var(--blue)}.intro>p{color:var(--muted);margin:19px 0 28px;font-size:15px;line-height:1.8}.search-area{max-width:940px}.search-box{border:1px solid #dce1f2;padding:8px 8px 8px 22px;display:flex;align-items:center;gap:16px;background:white;border-radius:13px;box-shadow:0 8px 30px #32449b09;transition:border-color .15s}.search-box:focus-within{border-color:#8f9cf4;box-shadow:0 0 0 3px #334be80a}.search-icon{border:2px solid #929bb2;width:17px;height:17px;border-radius:50%;position:relative;flex:none}.search-icon:after{content:"";width:7px;height:2px;background:#929bb2;position:absolute;right:-5px;bottom:-3px;transform:rotate(45deg)}.search-box input{border:0;outline:0;padding:13px 0;width:100%;background:transparent;min-width:0;font-size:16px;color:#30374b}.search-box input::placeholder{color:#a4aabd}.search-box .primary{flex:none;font-size:14px;padding:14px 24px}.suggestions{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap;font-size:12px;color:#9299aa}.suggestions button{padding:6px 11px;border:1px solid #e2e5ee;border-radius:6px;background:#fff;color:#737c92;font-size:12px}.suggestions button:hover{border-color:#aab3f5;color:var(--blue)}.search-hint{font-size:12px;color:#949baa;margin:13px 0 0;line-height:1.7}.library{margin-top:44px}.section-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}.section-heading h2{font-size:18px;display:inline;margin-right:13px;font-weight:600}.section-heading #result-summary{font-size:12px;color:#8d95a6;display:inline-block;margin-top:8px}.text-button{color:var(--blue);background:transparent;font-size:14px;white-space:nowrap;padding:10px 0}.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;text-align:left;cursor:pointer;min-width:0;transition:box-shadow .2s,border-color .2s}.card:hover{border-color:#bcc5ef;box-shadow:0 5px 22px #35478f0a}.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.doc-icon{width:35px;height:39px;display:grid;place-items:center;border-radius:7px;background:#edf0ff;color:#6275de;font-size:20px}.card:nth-child(3n+2) .doc-icon{background:#eaf5ef;color:#5b9473}.card:nth-child(3n) .doc-icon{background:#fdf1e7;color:#c59163}.pill{font-size:11px;color:#8a93a7;border:1px solid #edf0f5;border-radius:5px;padding:3px 7px}.card h3{font-size:17px;line-height:1.6;margin:0 0 12px;font-weight:600;overflow-wrap:anywhere}.excerpt{font-size:14px;color:#7c8497;line-height:1.85;margin:0 0 20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:76px;overflow-wrap:anywhere}.card-bottom{font-size:12px;color:#929bad;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #f2f3f7;padding-top:14px}.card-bottom span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.card-bottom span:first-child{max-width:70%}mark{background:#e9edff;color:#3347b8;border-radius:2px;padding:0 1px}.empty{grid-column:1/-1;border:1px dashed #d9dfea;text-align:center;padding:48px 20px;border-radius:12px;color:#8790a2}.empty h3{color:#424b64;font-size:18px;margin:12px 0}.empty p{line-height:1.8;font-size:14px}.empty .primary{margin-top:12px}footer{margin:36px 0 28px;display:flex;justify-content:space-between;gap:14px;font-size:11px;color:#a3aab8;line-height:1.8}dialog{border:1px solid #e2e5ed;border-radius:16px;padding:30px;width:min(650px,calc(100% - 30px));color:#2b3348;box-shadow:0 24px 90px #20284625}dialog::backdrop{background:#18204166;backdrop-filter:blur(3px)}.dialog-heading{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:24px}.dialog-heading .eyebrow{margin-bottom:8px}.dialog-heading h2{font-size:23px;margin:0}.icon-button{background:#f3f5f9;color:#7b859a;border-radius:50%;height:32px;width:32px;font-size:23px;flex-shrink:0;display:grid;place-items:center}.icon-button:hover{background:#e4e8f2}#document-form>label{font-size:14px;font-weight:500;display:block;margin:19px 0 9px}.optional{font-size:12px;color:#98a0b0;font-weight:400;margin-left:7px}#document-form>input,#document-form>textarea{display:block;width:100%;border:1px solid #dce1ed;background:#fafbfe;border-radius:8px;padding:12px;color:#35405b;outline:none;font-size:15px;line-height:1.7}#document-form>input:focus,#document-form>textarea:focus{border-color:#8f9cf4;background:#fff}textarea{resize:vertical}.field-note{color:#9199ab;font-size:12px;line-height:1.8}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:25px}.secondary{background:#f0f2f8;color:#677189;border:1px solid #e4e7ef;border-radius:9px;padding:11px 17px;font-size:14px}.secondary:hover{background:#e5e9f4}.reader-label{font-size:12px;letter-spacing:.08em;color:#8c95aa;padding-top:8px}#reader{width:min(790px,calc(100% - 30px));max-height:88vh}#reader-title{font-size:25px;line-height:1.6;margin:0 0 14px;overflow-wrap:anywhere}#reader-meta{color:#929bad;font-size:12px;border-bottom:1px solid var(--line);padding-bottom:23px;margin-bottom:22px}#reader-content{white-space:pre-wrap;font-size:16px;line-height:1.95;overflow-wrap:anywhere;color:#4a5369}.reader-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding-top:24px;margin-top:32px}.link-button{font-size:14px}.danger{background:transparent;color:#bb6670;font-size:14px;margin-left:auto;padding:12px}.toast{position:fixed;z-index:20;bottom:28px;left:50%;transform:translateX(-50%);border-radius:10px;background:#273249;color:white;box-shadow:0 5px 22px #15244722;padding:14px 23px;font-size:14px;max-width:90%;line-height:1.8}.toast.error{background:#9c394a}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}[hidden]{display:none!important}
+@media(min-width:1450px){main{padding-left:8%;padding-right:8%}.card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.intro{padding-top:72px}}
+@media(max-width:1050px){.sidebar{width:215px;padding:30px 18px}main{margin-left:215px;padding:0 5%}.brand strong span{font-size:10px}.card{padding:19px}.section-heading #result-summary{display:block}.intro{padding-top:42px}}
+@media(max-width:720px){.sidebar{position:relative;width:100%;border-right:0;border-bottom:1px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:18px}.brand-icon{width:36px;height:36px;font-size:20px}.brand strong{font-size:21px}.brand strong span{display:none}.add-button{margin:0;width:auto;padding:9px 15px;font-size:14px}.sidebar nav{grid-column:1/-1;display:flex;gap:6px}.nav-label,.sidebar-bottom{display:none}.nav-item{margin:0;padding:9px 10px;gap:8px;width:auto;font-size:12px}.count{font-size:11px}.nav-item>span:first-child{white-space:nowrap}main{margin:0;padding:0 20px}.topbar{height:60px}.intro{padding-top:34px}.intro h1{font-size:34px;letter-spacing:-1px}.intro>p{font-size:14px}.search-box{gap:11px;padding-left:15px}.search-box input{font-size:14px}.search-box .primary{padding:13px 15px}.search-hint{font-size:11px}.suggestions{gap:7px}.card-grid{grid-template-columns:1fr}.library{margin-top:32px}.card{padding:22px}.section-heading h2{font-size:17px}.section-heading #result-summary{font-size:11px}footer{flex-direction:column;gap:3px}.brand strong span{font-size:11px}dialog{padding:23px}#reader-title{font-size:22px}.optional{display:block;margin:6px 0 0}.reader-actions{gap:8px}}
+.library-tools{display:flex;align-items:center;flex-wrap:wrap;gap:18px;padding-bottom:18px}.select-field{display:flex;align-items:center;gap:9px;font-size:14px;color:#788299}.select-field select{appearance:none;border:1px solid #e0e5ef;border-radius:8px;font:inherit;color:#46516d;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23788197' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;padding:9px 34px 9px 12px;max-width:250px;cursor:pointer}.select-field select:focus-visible{outline:3px solid #aab7fb;outline-offset:2px}.library-tools .quiet{padding:5px;font-size:14px}.match-reason{font-size:12px;line-height:1.7;color:#5668b0;background:#f3f5ff;padding:7px 10px;border-radius:6px;margin:0 0 15px;overflow-wrap:anywhere}.reader-match{color:#5164b2;background:#f0f3ff;border-radius:8px;padding:12px 15px;font-size:14px;line-height:1.8;margin-bottom:22px}.mobile-backup{display:none}
+@media(max-width:720px){.mobile-backup{display:block;font-size:14px}.topbar .badge{display:none}.library-tools{gap:12px}.select-field{gap:7px;font-size:14px}.select-field select{max-width:180px;font-size:14px}.library-tools .quiet{font-size:13px}.nav-item{font-size:14px}.reader-actions .danger{margin-left:0}.select-field:first-child{flex:1}.select-field:first-child select{max-width:100%;min-width:0;flex:1}.match-reason{font-size:13px}}
+@media(max-width:380px){.library-tools{align-items:stretch}.select-field{width:100%;justify-content:space-between}.select-field select{flex:1;max-width:100%}.nav-item{padding-left:7px;padding-right:7px;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="./" aria-label="拾回首页"><span class="brand-icon">拾</span><strong>拾回<span>把资料变回有用的资料</span></strong></a>
+    <button class="primary add-button" id="add-button"><span aria-hidden="true">＋</span> 添加资料</button>
+    <nav aria-label="资料筛选">
+      <p class="nav-label">我的资料库</p>
+      <button class="nav-item active" data-filter="all"><span>▤　全部资料</span><span class="count" id="all-count">0</span></button>
+      <button class="nav-item" data-filter="personal"><span>▱　我添加的</span><span class="count" id="personal-count">0</span></button>
+      <button class="nav-item" data-filter="demo"><span>◇　示例资料</span><span class="count" id="demo-count">0</span></button>
+    </nav>
+    <div class="sidebar-bottom"><button class="quiet" id="export-button">备份我的资料</button><div class="local-note"><span aria-hidden="true">▣</span><div>资料留在这个浏览器<p>换设备前，记得下载备份。</p></div></div></div>
+  </aside>
+  <main>
+    <header class="topbar"><span>我的工作空间 <span class="separator">/</span> 资料找回</span><button class="text-button mobile-backup" id="mobile-export-button">备份资料</button><span class="badge">可用演示版</span></header>
+    <section class="intro"><div class="eyebrow">少一点翻找，多一点灵感</div><h1>存过的好资料，<br>现在就能<span>找回来。</span></h1><p>不用记住标题。输入还记得的内容，从正文里找到它。</p></section>
+    <section class="search-area" aria-label="搜索资料">
+      <form id="search-form" class="search-box" role="search"><span class="search-icon" aria-hidden="true"></span><label class="sr-only" for="query">输入记得的资料内容</label><input id="query" type="search" placeholder="比如：会员积分到期前怎么提醒" autocomplete="off" maxlength="300"><button type="submit" class="primary">找资料</button></form>
+      <div class="suggestions"><span>先试试看</span><button data-query="积分到期提醒">积分到期提醒</button><button data-query="访谈怎么问">访谈怎么问</button><button data-query="周报怎么写">周报怎么写</button></div>
+      <p class="search-hint">在标题和正文中匹配关键词及部分常见近义词。图片、扫描件暂不支持。</p>
+    </section>
+    <section class="library" aria-labelledby="results-title"><div class="section-heading"><div><h2 id="results-title">全部资料</h2><span id="result-summary" role="status" aria-live="polite">从示例开始，也可以添加你自己的资料。</span></div><button class="text-button" id="import-button">导入文件</button></div>
+      <div class="library-tools"><label class="select-field" for="source-filter">来源<select id="source-filter"><option value="">全部来源</option></select></label><label class="select-field" for="sort-order">排序<select id="sort-order"><option value="relevance">默认顺序</option><option value="newest">最近保存</option><option value="oldest">最早保存</option></select></label><button class="quiet" id="reset-filters" hidden>清除筛选</button></div>
+      <div id="results" class="card-grid"></div></section>
+    <footer>你的收藏，不该只停留在收藏。<span>无需登录 · 本地搜索 · 可导出备份</span></footer>
+  </main>
+  <input id="file-input" type="file" accept=".txt,.md,.markdown,.html,.htm,.json" multiple hidden>
+  <dialog id="editor"><form id="document-form"><div class="dialog-heading"><div><p class="eyebrow">给未来的自己留一份资料</p><h2 id="editor-title">添加资料</h2></div><button class="icon-button" type="button" data-close="editor" aria-label="关闭">×</button></div><label for="doc-title">资料标题</label><input id="doc-title" required maxlength="160" placeholder="给它起个容易认出的名字"><label for="doc-source">原文链接 <span class="optional">选填，不会自动抓取网页</span></label><input id="doc-source" type="url" maxlength="2000" placeholder="https://…"><label for="doc-content">正文内容</label><textarea id="doc-content" required rows="10" maxlength="200000" placeholder="把文章、笔记或工作资料粘贴到这里。之后就可以从正文里搜索。"></textarea><p class="field-note">保存内容仅留在当前浏览器。也可以导入 TXT、Markdown、HTML 或拾回备份。</p><div class="dialog-actions"><button type="button" class="secondary" data-close="editor">取消</button><button type="submit" class="primary">保存资料</button></div></form></dialog>
+  <dialog id="reader"><div class="dialog-heading"><span class="reader-label">资料原文</span><button class="icon-button" data-close="reader" aria-label="关闭原文">×</button></div><h2 id="reader-title"></h2><div id="reader-meta"></div><div id="reader-match" class="reader-match" hidden></div><div id="reader-content"></div><div class="reader-actions"><button class="secondary" id="edit-button">编辑资料</button><button class="secondary" id="download-button">下载原文</button><a class="primary link-button" id="source-link" target="_blank" rel="noopener noreferrer" hidden>打开来源网页</a><button class="danger" id="delete-button">删除资料</button></div></dialog>
+  <dialog id="delete-confirm"><h2>删除这份资料？</h2><p>删除后，你仍可从之前下载的备份中恢复。</p><div class="dialog-actions"><button class="secondary" data-close="delete-confirm">保留资料</button><button class="primary" id="confirm-delete">确认删除</button></div></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>(function (root) {
+  'use strict';
+  const normalize = text => String(text || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+  const synonyms = [['过期', '到期'], ['访谈', '采访'], ['周报', '工作总结'], ['续订', '续费']];
+  function tokens(text) {
+    const cleaned = normalize(text).replace(/帮我找一下|帮我找|帮我|找一下|上次那个|之前那个|之前|那个|怎么|如何|一下|的|了|吗|呢/g, ' ');
+    const output = new Set();
+    for (const part of cleaned.match(/[a-z0-9_]+|[\u3400-\u9fff]+/g) || []) {
+      if (/^[a-z0-9_]+$/.test(part) || part.length < 2) output.add(part);
+      else for (let i = 0; i < part.length - 1; i++) output.add(part.slice(i, i + 2));
+    }
+    const result = [...output];
+    return result.some(term => term.length > 1) ? result.filter(term => !/^[\u3400-\u9fff]$/.test(term)) : result;
+  }
+  function queryTokens(query) {
+    const result = new Set(tokens(query));
+    for (const group of synonyms) if (group.some(word => normalize(query).includes(word))) {
+      for (const word of group) for (const token of tokens(word)) result.add(token);
+    }
+    return [...result];
+  }
+  function search(documents, query) {
+    const terms = queryTokens(query);
+    if (!normalize(query)) return documents.map(doc => ({doc, score: 0, terms: [], titleTerms: [], contentTerms: []}));
+    if (!terms.length) return [];
+    const scored = documents.map(doc => {
+      const title = normalize(doc.title), content = normalize(doc.content);
+      const hits = terms.filter(term => title.includes(term) || content.includes(term));
+      const titleTerms = hits.filter(term => title.includes(term));
+      const contentTerms = hits.filter(term => content.includes(term));
+      const exact = title.includes(normalize(query)) || content.includes(normalize(query));
+      const score = hits.length / terms.length + titleTerms.length / terms.length * .45 + (exact ? .5 : 0);
+      return {doc, score, terms: hits, titleTerms, contentTerms};
+    });
+    return scored.filter(item => item.terms.length >= (terms.length >= 5 ? 2 : 1) && item.score >= .16).sort((a, b) => b.score - a.score);
+  }
+  function safeUrl(value) {
+    if (!value || !String(value).trim()) return '';
+    try {
+      const url = new URL(String(value).trim());
+      return ['https:', 'http:'].includes(url.protocol) ? url.href : '';
+    } catch { return ''; }
+  }
+  function validateDocument(value) {
+    if (!value || typeof value !== 'object' || typeof value.title !== 'string' || typeof value.content !== 'string') throw new Error('资料需要包含标题和正文。');
+    const title = value.title.trim(), content = value.content.trim();
+    if (!title || !content || title.length > 160 || content.length > 200000) throw new Error('标题或正文为空，或超过长度限制。');
+    if (value.source && (typeof value.source !== 'string' || value.source.length > 2000 || !safeUrl(value.source))) throw new Error('来源链接需要以 http:// 或 https:// 开头，且不超过 2000 个字符。');
+    return {title, content, source: safeUrl(value.source)};
+  }
+  // Keep original character offsets while folding width, case and whitespace.
+  function foldedOffsets(text) {
+    const starts = [], ends = []; let folded = '';
+    for (const match of text.matchAll(/\P{M}\p{M}*|\p{M}+/gu)) {
+      for (const char of match[0].normalize('NFKC').toLowerCase()) {
+        if (/\s/u.test(char)) {
+          if (!folded || folded.endsWith(' ')) continue;
+          folded += ' '; starts.push(match.index); ends.push(match.index + match[0].length);
+        } else {
+          folded += char;
+          for (let i = 0; i < char.length; i++) { starts.push(match.index); ends.push(match.index + match[0].length); }
+        }
+      }
+    }
+    return {text:folded.trimEnd(), starts, ends};
+  }
+  function matchRanges(content, terms) {
+    const text = String(content);
+    if (!terms?.length) return [];
+    const folded = foldedOffsets(text), ranges = [];
+    for (const term of new Set(terms.map(normalize).filter(Boolean))) {
+      let at = folded.text.indexOf(term);
+      while (at >= 0) {
+        ranges.push([folded.starts[at],folded.ends[at + term.length - 1]]);
+        at = folded.text.indexOf(term,at + 1);
+      }
+    }
+    ranges.sort((a,b)=>a[0]-b[0] || a[1]-b[1]);
+    const merged = [];
+    for (const range of ranges) {
+      const previous = merged[merged.length - 1];
+      if (previous && range[0] <= previous[1]) previous[1] = Math.max(previous[1],range[1]);
+      else merged.push([...range]);
+    }
+    return merged;
+  }
+  function snippet(content, terms, length = 120) {
+    const text = String(content), ranges = matchRanges(text,terms);
+    const start = ranges.length ? Math.max(0,ranges[0][0] - 28) : 0;
+    return (start > 0 ? '…' : '') + text.slice(start, start + length).replace(/\s+/g, ' ') + (text.length > start + length ? '…' : '');
+  }
+  const api = {normalize, tokens, queryTokens, search, safeUrl, validateDocument, snippet, matchRanges};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Retrieval = api;
+})(typeof globalThis === 'undefined' ? this : globalThis);
+</script>
+<script>(function (root) {
+  'use strict';
+  const search = typeof module !== 'undefined' && module.exports ? require('./search.js') : root.Retrieval;
+  const MAX_DOCUMENTS = 1000, MAX_STORAGE_BYTES = 3500000, MAX_BACKUP_BYTES = 4000000;
+  function timestamp(value, fallback) {
+    return typeof value === 'string' && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : fallback;
+  }
+  function readBackup(text, now = new Date().toISOString()) {
+    if (new TextEncoder().encode(text).length > MAX_BACKUP_BYTES) throw new Error('备份超过 4 MB 限制。');
+    let data;
+    try { data = JSON.parse(text); } catch { throw new Error('备份格式无法读取。'); }
+    if (!data || data.app !== 'shihui' || data.version !== 1 || !Array.isArray(data.documents) || data.documents.length > MAX_DOCUMENTS) throw new Error('请选择拾回导出的备份文件。');
+    // Validate the entire file before allowing any of its records into the library.
+    return data.documents.map(doc => ({
+      ...search.validateDocument(doc),
+      createdAt:timestamp(doc.createdAt,now),updatedAt:timestamp(doc.updatedAt,now),demo:false
+    }));
+  }
+  function fingerprint(doc) { return JSON.stringify([doc.title,doc.content,doc.source || '']); }
+  function mergeDocuments(existing, incoming, makeId, now = new Date().toISOString()) {
+    const seen = new Set(existing.map(fingerprint)), usedIds = new Set(existing.map(doc=>doc.id));
+    const added = []; let duplicates = 0;
+    for (const entry of incoming) {
+      const value = search.validateDocument(entry), key = fingerprint(value);
+      if (seen.has(key)) { duplicates++; continue; }
+      let id = makeId();
+      if (usedIds.has(id)) throw new Error('资料编号重复，请重新导入。');
+      usedIds.add(id);seen.add(key);
+      added.push({...value,id,demo:false,createdAt:timestamp(entry.createdAt,now),updatedAt:timestamp(entry.updatedAt,now)});
+    }
+    const documents = [...added,...existing];
+    if (documents.length > MAX_DOCUMENTS) throw new Error('资料数量超过 1000 份，请先备份并清理不需要的资料。');
+    return {documents,added:added.length,duplicates};
+  }
+  function encodeLibrary(documents) {
+    if (documents.length > MAX_DOCUMENTS) throw new Error('资料数量超过 1000 份。');
+    const raw = JSON.stringify({version:1,documents});
+    if (new TextEncoder().encode(raw).length > MAX_STORAGE_BYTES) throw new Error('资料库空间快满了，请先备份并清理不需要的资料。');
+    return raw;
+  }
+  function createBackup(documents, now = new Date().toISOString()) {
+    const raw = JSON.stringify({app:'shihui',version:1,exportedAt:now,documents:documents.filter(doc=>!doc.demo)},null,2);
+    if (new TextEncoder().encode(raw).length > MAX_BACKUP_BYTES) throw new Error('备份超过 4 MB 限制，请先分批下载原文。');
+    return raw;
+  }
+  function sourceKey(doc) { return doc.source ? 'site:' + new URL(doc.source).hostname : doc.demo ? 'sample' : 'local'; }
+  function filterDocuments(documents, filter, source) {
+    return documents.filter(doc => (filter === 'all' || (filter === 'demo' ? doc.demo : !doc.demo)) && (!source || sourceKey(doc) === source));
+  }
+  function sortResults(results, sort) {
+    const copy = [...results];
+    if (sort === 'newest') copy.sort((a,b)=>(Date.parse(b.doc.updatedAt)||0)-(Date.parse(a.doc.updatedAt)||0));
+    else if (sort === 'oldest') copy.sort((a,b)=>(Date.parse(a.doc.updatedAt)||0)-(Date.parse(b.doc.updatedAt)||0));
+    return copy;
+  }
+  const api = {readBackup,mergeDocuments,encodeLibrary,createBackup,sourceKey,filterDocuments,sortResults,MAX_BACKUP_BYTES};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.RetrievalLibrary = api;
+})(typeof globalThis === 'undefined' ? this : globalThis);
+</script>
+<script>/* All document content stays in this browser. No analytics or network requests. */
+'use strict';
+const $ = id => document.getElementById(id);
+const STORE = 'shi-hui-library-v1';
+const sampleDate = '2026-12-03T08:00:00.000Z';
+const examples = [
+  {id:'sample-points',title:'会员积分到期提醒方案',content:'背景\n会员反馈：积分还没有用，过了有效期就失效了。我们准备在积分到期前提醒用户。\n\n提醒时间\n在到期前 7 天发送第一次提醒，到期前 1 天再提醒一次。同一个用户一天最多收到一次消息。\n\n提醒内容\n写清楚即将到期的积分数量、到期日期，以及可以兑换的商品。入口直接打开积分兑换页，减少寻找步骤。\n\n如何判断有效\n观察提醒后的兑换人数、消息点击率和用户投诉。先做小范围比较，再决定是否扩大。\n\n这是一份演示资料，不代表真实项目结果。',source:'',demo:true},
+  {id:'sample-interview',title:'用户访谈：少问想不想，多问上一次',content:'做用户访谈时，先了解已经发生的事情。\n\n可以这样问\n上一次遇到这个问题是什么时候？当时具体要完成什么任务？你用了什么办法？中间最麻烦的一步是什么？最后解决了吗？\n\n尽量避免\n不要一开始就问“如果有这个功能，你会不会用”。用户说喜欢，并不等于会真正使用。\n\n记录方式\n分别记下用户的原有做法、实际困难、发生频率和替代成本。没有测到的时间或费用留空，不凭印象填数。\n\n这是一份用于搜索演示的虚构工作笔记。',source:'',demo:true},
+  {id:'sample-weekly',title:'一份让同事看得懂的周报',content:'周报不需要把每天做的事情流水账列一遍。先写结果，再写问题和下一步。\n\n本周完成\n本周交付了什么？帮助谁解决了哪个具体问题？有实际数字就附上，没有就用具体事实说明。\n\n遇到的问题\n说清楚阻碍、影响和需要谁协助。不要只写“持续跟进”。\n\n下周安排\n列出最重要的两三件事，每件事写明预期交付。对仍不确定的时间，说明依赖条件。\n\n这是一份用于演示搜索的示例资料。',source:'',demo:true},
+  {id:'sample-landing',title:'注册页优化观察笔记',content:'观察用户首次注册的过程，记录哪些步骤出现停顿。\n\n本轮待验证的想法\n减少注册表单字段，把非必要信息放到注册完成后再填写。解释为什么需要手机号，并给出清晰的错误提示。\n\n准备记录的指标\n注册完成率：完成注册的人数除以开始注册的人数。\n完成耗时：从开始填写到注册成功的时间。\n\n注意\n不能只看按钮点击次数增加，还要看用户是否真的完成了注册。\n\n这是虚构的示例，不包含真实测试数据。',source:'',demo:true},
+  {id:'sample-meeting',title:'会议纪要里最值得留下的三件事',content:'会议结束后，最容易丢的是为什么这么决定，以及谁来完成下一步。\n\n决策\n记下最终选择和关键原因。如果还没有结论，就明确标记待定。\n\n行动\n每项行动有负责人、交付物和约定时间。避免写成“大家一起研究”。\n\n参考资料\n保留讨论中真正用到的资料标题和来源，方便下次核对。\n\n这是一份用于搜索演示的示例笔记。',source:'',demo:true},
+  {id:'sample-pricing',title:'给新产品定价前，先看替代办法',content:'用户不一定会拿你的产品和同类应用比较。也可能继续用表格、请同事帮忙，或者干脆不解决。\n\n先问清楚\n现在怎么完成这项任务？需要花多少时间？是否真的付过钱？\n\n再验证价格\n“愿意付费”只是一条线索，不能当成成交。先看用户是否重复遇到问题、是否愿意继续使用，再做具体购买验证。\n\n这是一份用于演示搜索的虚构工作资料。',source:'',demo:true}
+].map(doc => ({...doc,createdAt:sampleDate,updatedAt:sampleDate}));
+let documents = [], filter = 'all', sourceFilter = '', activeId = null, editingId = null, editingVersion = null, blockedStorage = false, rawBackup = null, toastTimer;
+function notify(message, error = false, persistent = false) {
+  clearTimeout(toastTimer); $('toast').textContent = message; $('toast').className = 'toast' + (error ? ' error' : ''); $('toast').hidden = false;
+  if (!persistent) toastTimer = setTimeout(() => {$('toast').hidden = true;}, error ? 16000 : 5000);
+}
+function id() { return globalThis.crypto?.randomUUID?.() || 'doc-' + Date.now() + '-' + Math.random().toString(36).slice(2); }
+function load() {
+  try {
+    const raw = localStorage.getItem(STORE);
+    rawBackup = raw;
+    if (raw === null) { documents = examples; blockedStorage = false; return true; }
+    rawBackup = raw;
+    const data = JSON.parse(raw);
+    if (data.version !== 1 || !Array.isArray(data.documents) || data.documents.length > 1000) throw new Error('格式异常');
+    const ids = new Set();
+    documents = data.documents.map(doc => {
+      const value = Retrieval.validateDocument(doc);
+      if (typeof doc.id !== 'string' || ids.has(doc.id)) throw new Error('编号异常');
+      ids.add(doc.id);
+      return {...value,id:doc.id,demo:doc.demo === true,createdAt:doc.createdAt || sampleDate,updatedAt:doc.updatedAt || sampleDate};
+    });
+    blockedStorage = false;
+    return true;
+  } catch {
+    documents = examples;
+    blockedStorage = true;
+    notify('浏览器存储暂不可用。原有数据未改动，请先点“备份我的资料”保存副本，再检查浏览器设置。', true, true);
+    return false;
+  }
+}
+function persist(next) {
+  if (blockedStorage) { notify('暂时无法保存。请先备份原有资料，并检查浏览器是否允许本地存储。', true); return false; }
+  let raw;
+  try { raw = RetrievalLibrary.encodeLibrary(next); } catch(error) { notify(error.message,true); return false; }
+  try {
+    if (localStorage.getItem(STORE) !== rawBackup) {
+      load();render();notify('另一页刚修改了资料，已刷新列表。本次内容尚未保存，请核对后再保存。',true);return false;
+    }
+    localStorage.setItem(STORE, raw); documents = next; rawBackup = raw; return true;
+  }
+  catch { notify('保存失败，可能是浏览器存储空间不足或被禁用。输入内容仍保留在窗口里。', true); return false; }
+}
+function element(tag, text, className) { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; }
+function highlighted(text, terms) {
+  const fragment = document.createDocumentFragment();
+  if (!terms.length) { fragment.append(document.createTextNode(text)); return fragment; }
+  let last = 0;
+  for (const [start,end] of Retrieval.matchRanges(text,terms)) {
+    fragment.append(document.createTextNode(text.slice(last,start)),element('mark',text.slice(start,end))); last = end;
+  }
+  fragment.append(document.createTextNode(text.slice(last))); return fragment;
+}
+function dateLabel(value) { const date = new Date(value); return Number.isNaN(date.valueOf()) ? '刚刚保存' : date.toLocaleDateString('zh-CN',{month:'short',day:'numeric'}); }
+function sourceLabel(doc) { return doc.source ? new URL(doc.source).hostname : doc.demo ? '拾回示例 · 虚构内容' : '保存在当前浏览器'; }
+function matchReason(result) {
+  const location = result.titleTerms.length && result.contentTerms.length ? '标题和正文' : result.titleTerms.length ? '标题' : '正文';
+  return `匹配${location}：${result.terms.slice(0,4).join('、')}${result.terms.length>4?'等':''}`;
+}
+function renderSources() {
+  const scope=RetrievalLibrary.filterDocuments(documents,filter,''), sources=new Map();
+  for(const doc of scope) {
+    const key=RetrievalLibrary.sourceKey(doc), current=sources.get(key);
+    sources.set(key,{label:key==='sample'?'示例资料':key==='local'?'手动添加与文件导入':new URL(doc.source).hostname,count:(current?.count||0)+1});
+  }
+  if(sourceFilter&&!sources.has(sourceFilter))sourceFilter='';
+  const all=element('option','全部来源');all.value='';$('source-filter').replaceChildren(all);
+  for(const [key,value] of sources) {const option=element('option',`${value.label}（${value.count}）`);option.value=key;$('source-filter').append(option);}
+  $('source-filter').value=sourceFilter;
+  $('reset-filters').hidden=!sourceFilter&&$('sort-order').value==='relevance';
+}
+function render() {
+  $('all-count').textContent = documents.length;
+  $('personal-count').textContent = documents.filter(d => !d.demo).length;
+  $('demo-count').textContent = documents.filter(d => d.demo).length;
+  document.querySelectorAll('[data-filter]').forEach(button => { const active = button.dataset.filter === filter; button.classList.toggle('active',active); button.setAttribute('aria-pressed',String(active)); });
+  const query = $('query').value.trim();
+  renderSources();
+  const scoped = RetrievalLibrary.filterDocuments(documents,filter,sourceFilter);
+  $('sort-order').options[0].textContent=query?'相关程度':'默认顺序';
+  const results = RetrievalLibrary.sortResults(Retrieval.search(scoped,query),$('sort-order').value);
+  $('results-title').textContent = query ? '搜索结果' : {all:'全部资料',personal:'我添加的资料',demo:'示例资料'}[filter];
+  $('result-summary').textContent = query ? `找到 ${results.length} 份相关资料 · 搜索范围：${scoped.length} 份` : `${scoped.length} 份资料 · 点击卡片查看完整正文`;
+  $('results').replaceChildren();
+  if (!results.length) {
+    const empty = element('div',undefined,'empty'); empty.append(element('div','⌕'),element('h3',query ? '这次还没找到' : '这里还没有资料'),element('p',query ? '试试更短的关键词，或确认正文已经保存。也可以切换到“全部资料”再找。' : '把文章或笔记粘贴进来，之后就能按内容找回。'));
+    const action = element('button',query ? '查看全部资料' : '添加第一份资料','primary');
+    action.addEventListener('click',() => {if (query) {filter='all';sourceFilter='';$('query').value='';render();} else openEditor();});
+    empty.append(action); $('results').append(empty); return;
+  }
+  for (const result of results) {
+    const {doc,terms}=result;
+    const card = element('article',undefined,'card'); card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','查看原文：'+doc.title);
+    const top = element('div',undefined,'card-top'); top.append(element('span','▤','doc-icon'),element('span',doc.demo?'示例资料':'我的资料','pill'));
+    const title = element('h3');title.append(highlighted(doc.title,terms));
+    const excerpt = element('p',undefined,'excerpt');excerpt.append(highlighted(Retrieval.snippet(doc.content,terms),terms));
+    const bottom = element('div',undefined,'card-bottom'); bottom.append(element('span',sourceLabel(doc)),element('span',dateLabel(doc.updatedAt)));
+    card.append(top,title,excerpt,bottom);
+    if(query)card.insertBefore(element('p',matchReason(result),'match-reason'),bottom);
+    card.addEventListener('click',()=>openReader(doc.id));card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openReader(doc.id);}});
+    $('results').append(card);
+  }
+}
+function openEditor(docId = null) {
+  editingId=docId; const doc=documents.find(d=>d.id===docId);editingVersion=doc?JSON.stringify(doc):null;$('document-form').reset();
+  $('editor-title').textContent=doc?'编辑资料':'添加资料';
+  if(doc){$('doc-title').value=doc.title;$('doc-source').value=doc.source;$('doc-content').value=doc.content;}
+  $('editor').showModal(); $('doc-title').focus();
+}
+function openReader(docId) {
+  const doc=documents.find(d=>d.id===docId);if(!doc)return;activeId=docId;
+  $('reader-title').textContent=doc.title;$('reader-meta').textContent=sourceLabel(doc)+' · '+doc.content.length.toLocaleString('zh-CN')+' 字符 · '+dateLabel(doc.updatedAt);
+  const matches=Retrieval.search([doc],$('query').value)[0];
+  $('reader-match').hidden=!matches?.terms.length;
+  $('reader-match').textContent=matches?.terms.length?matchReason(matches):'';
+  $('reader-content').replaceChildren(highlighted(doc.content,matches?.terms||[]));
+  $('source-link').hidden=!doc.source;$('source-link').removeAttribute('href');if(doc.source)$('source-link').href=doc.source;
+  $('delete-button').textContent=doc.demo?'移除此示例':'删除资料';$('reader').showModal();
+}
+$('document-form').addEventListener('submit',event=>{
+  event.preventDefault();let value;
+  try {value=Retrieval.validateDocument({title:$('doc-title').value,source:$('doc-source').value,content:$('doc-content').value});}
+  catch(error){notify(error.message,true);return;}
+  const now=new Date().toISOString(),previous=documents.find(d=>d.id===editingId);
+  if(editingId&&(!previous||JSON.stringify(previous)!==editingVersion)){notify('这份资料在另一页发生了变化。本次输入已保留，请先复制内容，再重新打开资料核对。',true);return;}
+  const doc={...value,id:previous?.id||id(),demo:false,createdAt:previous?.createdAt||now,updatedAt:now};
+  const next=previous?documents.map(d=>d.id===previous.id?doc:d):[doc,...documents];
+  if(!persist(next))return;
+  $('editor').close();filter='personal';sourceFilter='';$('query').value='';render();notify('已保存，之后可以按内容找到它。');
+});
+$('add-button').addEventListener('click',()=>openEditor());
+$('edit-button').addEventListener('click',()=>{$('reader').close();openEditor(activeId);});
+$('delete-button').addEventListener('click',()=>{$('delete-confirm').showModal();});
+$('confirm-delete').addEventListener('click',()=>{if(!persist(documents.filter(d=>d.id!==activeId)))return;$('delete-confirm').close();$('reader').close();activeId=null;render();notify('资料已移除。');});
+document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>$(button.dataset.close).close()));
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.filter;sourceFilter='';render();}));
+$('source-filter').addEventListener('change',()=>{sourceFilter=$('source-filter').value;render();});
+$('sort-order').addEventListener('change',render);
+$('reset-filters').addEventListener('click',()=>{sourceFilter='';$('sort-order').value='relevance';render();});
+$('search-form').addEventListener('submit',event=>{event.preventDefault();render();});
+let debounce;$('query').addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(render,180);});
+document.querySelectorAll('[data-query]').forEach(button=>button.addEventListener('click',()=>{$('query').value=button.dataset.query;filter='all';sourceFilter='';$('sort-order').value='relevance';render();}));
+function download(text,name,type='application/json') {const url=URL.createObjectURL(new Blob([text],{type}));const a=element('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);}
+function exportBackup() {
+  if(blockedStorage&&rawBackup){download(rawBackup,'拾回-原始数据备份.json');return;}
+  const personal=documents.filter(d=>!d.demo);
+  if(!personal.length){notify('还没有个人资料。先添加一份，再下载备份。');return;}
+  try {download(RetrievalLibrary.createBackup(documents),'拾回备份-'+new Date().toISOString().slice(0,10)+'.json');notify('已请求下载备份。请确认浏览器已保存文件，下次可通过“导入文件”恢复。');}
+  catch(error){notify(error.message,true);}
+}
+$('export-button').addEventListener('click',exportBackup);
+$('mobile-export-button').addEventListener('click',exportBackup);
+$('download-button').addEventListener('click',()=>{
+  const doc=documents.find(d=>d.id===activeId);if(!doc)return;
+  const filename=(doc.title.replace(/[<>:"/\\|?*\u0000-\u001f]/g,'_').replace(/[. ]+$/g,'')||'拾回资料').slice(0,100)+'.txt';
+  const text='\uFEFF'+doc.title+'\n'+(doc.source?'原文来源：'+doc.source+'\n':'')+'\n'+doc.content;
+  download(text,filename,'text/plain;charset=utf-8');notify('已请求下载原文，请在浏览器下载列表中查看。');
+});
+$('import-button').addEventListener('click',()=>$('file-input').click());
+$('file-input').addEventListener('change',async event=>{
+  const files=[...event.target.files];event.target.value='';if(!files.length)return;
+  if(files.length>25){notify('一次最多导入 25 个文件，请分批添加。',true);return;}
+  $('import-button').disabled=true;const pending=[],failures=[];
+  try{
+    let totalBytes=0;
+    for(const file of files){
+      try{
+        totalBytes+=file.size;
+        const extension=file.name.split('.').pop().toLowerCase();
+        if(file.size>(extension==='json'?4000000:2000000)||totalBytes>8000000)throw new Error('文件过大（文字文件最多 2 MB、备份最多 4 MB，每批最多 8 MB）');
+        const text=await file.text();let entries;
+        if(extension==='json'){
+          entries=RetrievalLibrary.readBackup(text);
+        }else{
+          if(!['txt','md','markdown','html','htm'].includes(extension))throw new Error('暂不支持这种文件');
+          let content=text,title=file.name.replace(/\.[^.]+$/,'').slice(0,160),source='';
+          if(['html','htm'].includes(extension)){
+            const parsed=new DOMParser().parseFromString(text,'text/html');
+            parsed.querySelectorAll('script,style,noscript,iframe,object,embed,template').forEach(node=>node.remove());
+            source=Retrieval.safeUrl(parsed.querySelector('link[rel~="canonical"]')?.getAttribute('href'))||Retrieval.safeUrl(parsed.querySelector('meta[property="og:url"]')?.getAttribute('content'));
+            parsed.querySelectorAll('br,p,div,h1,h2,h3,h4,h5,h6,li,section,article,tr').forEach(node=>node.append(parsed.createTextNode('\n')));
+            title=(parsed.title.trim()||title).slice(0,160);content=(parsed.body.textContent||'').replace(/\n[\t ]*\n(?:[\t ]*\n)+/g,'\n\n');
+          }
+          if(content.includes('\u0000'))throw new Error('文件不是可读取的文字');
+          entries=[Retrieval.validateDocument({title,content,source})];
+        }
+        pending.push(...entries);
+      }catch(error){failures.push(file.name+'：'+(error instanceof SyntaxError?'备份格式无法读取':error.message));}
+    }
+    let merged;
+    try {merged=RetrievalLibrary.mergeDocuments(documents,pending,id);} catch(error){notify(error.message+' 本批未保存。',true);return;}
+    if(merged.added&&!persist(merged.documents))return;
+    if(merged.added){filter='personal';sourceFilter='';$('query').value='';render();}
+    const summary=`已导入 ${merged.added} 份资料${merged.duplicates?'，跳过 '+merged.duplicates+' 份重复资料':''}。`;
+    notify(summary+(failures.length?' 未导入：'+failures.join('；'):''),failures.length>0);
+  }finally{$('import-button').disabled=false;}
+});
+window.addEventListener('storage',event=>{if(event.key===STORE||event.key===null){const loaded=load();render();if(loaded)notify('已同步这个浏览器其他标签页的改动。');}});
+load();render();
+</script>
+</body></html>
